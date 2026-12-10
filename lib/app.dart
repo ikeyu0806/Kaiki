@@ -172,9 +172,9 @@ class _JournalPageState extends State<JournalPage> {
           _dirty = _text.text != text;
         });
       }
-      if (!quiet) _say('残しました  ${tildePath(path, widget.settings.home)}');
+      if (!quiet) _say('保存しました  ${tildePath(path, widget.settings.home)}');
     } catch (e) {
-      _say('残せませんでした: $e');
+      _say('保存できませんでした: $e');
     }
   }
 
@@ -265,8 +265,8 @@ class _JournalPageState extends State<JournalPage> {
 
   Widget _sheet(KaikiPalette p) {
     final status = _dirty
-        ? (_fromFile ? '未保存の変更があります' : '下書き（まだ残していません）')
-        : (_fromFile ? '残してあります' : '下書き（まだ残していません）');
+        ? (_fromFile ? '未保存の変更があります' : '下書き（未保存）')
+        : (_fromFile ? '保存済み' : '下書き（未保存）');
     final statusColor = _dirty || !_fromFile ? p.warning : p.textMuted;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -298,7 +298,7 @@ class _JournalPageState extends State<JournalPage> {
                 ),
                 const SizedBox(width: 8),
                 _SheetButton(
-                  label: '残す',
+                  label: '保存',
                   hint: '⌘S',
                   onPressed: _save,
                   palette: p,

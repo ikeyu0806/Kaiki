@@ -40,16 +40,8 @@ class DayList extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
-                  '会記',
-                  style: minchoStyle(p.ink, fontSize: 20, letterSpacing: 4),
-                ),
-                const SizedBox(width: 8),
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 2),
-                  child: Text(
-                    'Kaiki',
-                    style: TextStyle(fontSize: 11, color: p.textMuted),
-                  ),
+                  'Kaiki',
+                  style: minchoStyle(p.ink, fontSize: 20, letterSpacing: 1),
                 ),
               ],
             ),

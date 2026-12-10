@@ -25,7 +25,7 @@ String buildDraft(DayRecords records, {String? impression}) {
           : impression.trim(),
     )
     ..writeln()
-    ..writeln('## 席');
+    ..writeln('## プロジェクト');
 
   if (records.isEmpty) {
     b
@@ -39,7 +39,7 @@ String buildDraft(DayRecords records, {String? impression}) {
     if (seat.commits.isNotEmpty) {
       b
         ..writeln()
-        ..writeln('出したもの');
+        ..writeln('コミット');
       for (final c in seat.commits) {
         b.writeln('- `${c.shortHash}` ${c.subject}');
       }
@@ -47,7 +47,7 @@ String buildDraft(DayRecords records, {String? impression}) {
     if (seat.guests.isNotEmpty) {
       b
         ..writeln()
-        ..writeln('客');
+        ..writeln('AI');
       for (final g in seat.guests) {
         final span = hhmm(g.start) == hhmm(g.end)
             ? hhmm(g.start)

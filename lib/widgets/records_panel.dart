@@ -41,7 +41,7 @@ class RecordsPanel extends StatelessWidget {
                 const SizedBox(width: 8),
                 if (r != null && !gathering)
                   Text(
-                    '席 ${r.seats.length}・出したもの ${r.commitCount}・客 ${r.guestCount}',
+                    'プロジェクト ${r.seats.length}・コミット ${r.commitCount}・AI ${r.guestCount}',
                     style: TextStyle(fontSize: 11, color: p.textMuted),
                   ),
                 const Spacer(),
@@ -86,7 +86,7 @@ class RecordsPanel extends StatelessWidget {
                       ),
                     if (r.isEmpty)
                       Text(
-                        'この日は、席に着いた記録がありません。',
+                        'この日の記録はありません。',
                         style: TextStyle(fontSize: 12, color: p.textMuted),
                       ),
                     for (final seat in r.seats) _SeatCard(seat, p, home),
@@ -140,7 +140,7 @@ class _SeatCard extends StatelessWidget {
           Text(seat.name, style: minchoStyle(p.ink, fontSize: 14)),
           if (seat.commits.isNotEmpty) ...[
             const SizedBox(height: 6),
-            Text('出したもの', style: muted),
+            Text('コミット', style: muted),
             for (final c in seat.commits)
               Padding(
                 padding: const EdgeInsets.only(top: 3),
@@ -159,7 +159,7 @@ class _SeatCard extends StatelessWidget {
           ],
           if (seat.guests.isNotEmpty) ...[
             const SizedBox(height: 6),
-            Text('客', style: muted),
+            Text('AI', style: muted),
             for (final g in seat.guests)
               Tooltip(
                 message: tildePath(g.cwd, home),
