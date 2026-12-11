@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
-import 'records.dart';
+import '../../shared/records/records.dart';
 
 /// Claude Code sessions you spoke in on one day, read from the transcripts
 /// under `~/.claude/projects/<folder>/<session>.jsonl`.

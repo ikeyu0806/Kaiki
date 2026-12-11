@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'app.dart';
-import 'journal/settings.dart';
+import 'app/app.dart';
+import 'app/settings.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

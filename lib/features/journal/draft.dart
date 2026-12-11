@@ -1,6 +1,6 @@
-import '../season/sekki.dart';
-import '../sources/records.dart';
-import 'dates.dart';
+import '../../shared/calendar/dates.dart';
+import '../../shared/calendar/sekki.dart';
+import '../../shared/records/records.dart';
 
 const String kImpressionHeading = '## 所感';
 const String kImpressionPlaceholder = '（ここに一日のひとこと）';

@@ -4,35 +4,18 @@ import 'dart:ui' show AppExitResponse;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'journal/dates.dart';
-import 'journal/draft.dart';
-import 'journal/journal_store.dart';
-import 'journal/settings.dart';
-import 'season/sekki.dart';
-import 'sources/gather.dart';
-import 'sources/records.dart';
-import 'theme/palette.dart';
-import 'theme/theme.dart';
-import 'widgets/day_list.dart';
-import 'widgets/records_panel.dart';
-import 'widgets/washi.dart';
-
-class KaikiApp extends StatelessWidget {
-  const KaikiApp({super.key, required this.settings});
-
-  final KaikiSettings settings;
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Kaiki',
-      debugShowCheckedModeBanner: false,
-      theme: buildKaikiTheme(KaikiPalette.day),
-      darkTheme: buildKaikiTheme(KaikiPalette.night),
-      home: JournalPage(settings: settings),
-    );
-  }
-}
+import '../features/journal/draft.dart';
+import '../features/journal/journal_store.dart';
+import '../features/journal/widgets/day_list.dart';
+import '../features/journal/widgets/journal_sheet.dart';
+import '../features/records/gather.dart';
+import '../features/records/widgets/records_panel.dart';
+import '../shared/calendar/dates.dart';
+import '../shared/records/records.dart';
+import '../shared/theme/palette.dart';
+import '../shared/utils/paths.dart';
+import '../shared/widgets/washi.dart';
+import 'settings.dart';
 
 class JournalPage extends StatefulWidget {
   const JournalPage({super.key, required this.settings});
@@ -244,7 +227,19 @@ class _JournalPageState extends State<JournalPage> {
                     onSelect: _open,
                   ),
                 ),
-                Expanded(child: _sheet(p)),
+                Expanded(
+                  child: JournalSheet(
+                    day: _day,
+                    text: _text,
+                    focusNode: _editorFocus,
+                    scroll: _scroll,
+                    dirty: _dirty,
+                    fromFile: _fromFile,
+                    flash: _flash,
+                    onCopy: _copy,
+                    onSave: _save,
+                  ),
+                ),
                 SizedBox(
                   width: 300,
                   child: RecordsPanel(
@@ -259,157 +254,6 @@ class _JournalPageState extends State<JournalPage> {
             ),
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _sheet(KaikiPalette p) {
-    final status = _dirty
-        ? (_fromFile ? '未保存の変更があります' : '下書き（未保存）')
-        : (_fromFile ? '保存済み' : '下書き（未保存）');
-    final statusColor = _dirty || !_fromFile ? p.warning : p.textMuted;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        WindowDragArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(28, 34, 20, 14),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text(
-                  longDate(_day),
-                  style: minchoStyle(p.ink, fontSize: 22, letterSpacing: 1),
-                ),
-                const SizedBox(width: 12),
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 3),
-                  child: Text(
-                    sekkiOf(_day),
-                    style: minchoStyle(p.accentText, fontSize: 14),
-                  ),
-                ),
-                const Spacer(),
-                _SheetButton(
-                  label: 'コピー',
-                  hint: '⌘⇧C',
-                  onPressed: _copy,
-                  palette: p,
-                ),
-                const SizedBox(width: 8),
-                _SheetButton(
-                  label: '保存',
-                  hint: '⌘S',
-                  onPressed: _save,
-                  palette: p,
-                  primary: true,
-                ),
-              ],
-            ),
-          ),
-        ),
-        Expanded(
-          child: Container(
-            margin: const EdgeInsets.fromLTRB(20, 0, 8, 0),
-            decoration: BoxDecoration(
-              color: p.surface,
-              border: Border.all(color: p.border),
-              borderRadius: BorderRadius.circular(6),
-              boxShadow: [
-                BoxShadow(
-                  color: p.fiber.withValues(alpha: 0.08),
-                  blurRadius: 12,
-                  offset: const Offset(0, 3),
-                ),
-              ],
-            ),
-            padding: const EdgeInsets.fromLTRB(28, 20, 20, 20),
-            child: TextField(
-              controller: _text,
-              focusNode: _editorFocus,
-              scrollController: _scroll,
-              maxLines: null,
-              expands: true,
-              textAlignVertical: TextAlignVertical.top,
-              // Hiragino Sans: Zen Kaku's backtick tucks under the next
-              // letter, and Markdown here is full of them.
-              style: TextStyle(
-                fontFamily: 'Hiragino Sans',
-                fontFamilyFallback: kUiFontFallback,
-                fontSize: 14,
-                height: 1.75,
-                color: p.text,
-              ),
-              decoration: const InputDecoration.collapsed(hintText: ''),
-            ),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(28, 8, 20, 12),
-          child: Row(
-            children: [
-              Container(
-                width: 6,
-                height: 6,
-                decoration: BoxDecoration(
-                  color: statusColor,
-                  shape: BoxShape.circle,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Text(
-                _flash ?? status,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: _flash != null ? p.textSecondary : statusColor,
-                ),
-              ),
-              const Spacer(),
-              Text(
-                '⌘[ ⌘] 前後の日   ⌘T 今日',
-                style: TextStyle(fontSize: 11, color: p.textMuted),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _SheetButton extends StatelessWidget {
-  const _SheetButton({
-    required this.label,
-    required this.hint,
-    required this.onPressed,
-    required this.palette,
-    this.primary = false,
-  });
-
-  final String label;
-  final String hint;
-  final VoidCallback onPressed;
-  final KaikiPalette palette;
-  final bool primary;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = palette;
-    return Tooltip(
-      message: hint,
-      child: TextButton(
-        onPressed: onPressed,
-        style: TextButton.styleFrom(
-          backgroundColor: primary ? p.accentSoft : Colors.transparent,
-          foregroundColor: primary ? p.accentText : p.textSecondary,
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          minimumSize: Size.zero,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(6),
-            side: BorderSide(color: primary ? p.accent : p.border),
-          ),
-        ),
-        child: Text(label, style: const TextStyle(fontSize: 13)),
       ),
     );
   }

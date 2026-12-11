@@ -1,6 +1,6 @@
+import '../../shared/records/records.dart';
 import 'claude_source.dart';
 import 'git_source.dart';
-import 'records.dart';
 
 /// Gathers one day's records from every source. A source that fails is
 /// noted in [DayRecords.errors] instead of stopping the others.

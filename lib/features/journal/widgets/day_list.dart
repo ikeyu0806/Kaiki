@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../journal/dates.dart';
-import '../season/sekki.dart';
-import '../theme/palette.dart';
-import '../theme/theme.dart';
-import 'washi.dart';
+import '../../../shared/calendar/dates.dart';
+import '../../../shared/calendar/sekki.dart';
+import '../../../shared/theme/palette.dart';
+import '../../../shared/theme/theme.dart';
+import '../../../shared/widgets/washi.dart';
 
 /// The days, newest first. A day with a 会記 carries a dot of 墨.
 class DayList extends StatelessWidget {

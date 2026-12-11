@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
-import 'records.dart';
+import '../../shared/records/records.dart';
 
 /// Your commits of one day, from every git repository under the workspace
 /// (two levels deep).

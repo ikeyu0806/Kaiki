@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
-import 'dates.dart';
+import '../../shared/calendar/dates.dart';
 
 /// Day-by-day Markdown files: `<journalDir>/<yyyy>/<yyyy-MM-dd>.md`.
 class JournalStore {

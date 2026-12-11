@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../journal/dates.dart';
-import '../journal/settings.dart';
-import '../sources/records.dart';
-import '../theme/palette.dart';
-import '../theme/theme.dart';
-import 'washi.dart';
+import '../../../shared/calendar/dates.dart';
+import '../../../shared/records/records.dart';
+import '../../../shared/theme/palette.dart';
+import '../../../shared/theme/theme.dart';
+import '../../../shared/utils/paths.dart';
+import '../../../shared/widgets/washi.dart';
 
 /// What was gathered for the day, seat by seat: the commits you made
 /// (出したもの) and the AI sessions you sat with (客).
